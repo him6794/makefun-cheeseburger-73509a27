@@ -13,8 +13,8 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const LINE =
   'Grill a quarter-pound patty until juices run, stack it on a toasted sesame bun with molten American cheese, sliced onion, pickles, and Big Mac sauce.';
 
-if (LINE.length > 160) {
-  throw new Error(`recipe line is ${LINE.length} characters, over the 160 limit`);
+if (LINE.length > 160 || LINE.trim().length === 0) {
+  throw new Error(`recipe line is ${LINE.length} characters, over the 160 limit or blank`);
 }
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), LINE + '\n', 'utf8');
